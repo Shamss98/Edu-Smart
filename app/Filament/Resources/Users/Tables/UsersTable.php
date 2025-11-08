@@ -28,6 +28,11 @@ class UsersTable
                     ->label('Email address')
                     ->sortable()
                     ->searchable(),
+                TextColumn::make('roles.name')
+                    ->label('Roles')
+                    ->sortable()
+                    ->Badge()
+                    ->searchable(),
                 TextColumn::make('mobile')
                     ->label('Mobile number')
                     ->toggleable(isToggledHiddenByDefault: true)

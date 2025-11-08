@@ -18,13 +18,30 @@ class CategoriesTable
     {
         return $table
             ->columns([
+                TextColumn::make('id')
+                    ->label('#ID')
+                    ->sortable()
+                    ->searchable(),
                 TextColumn::make('name')->sortable()->searchable(),
                 TextColumn::make('slug')->sortable()->searchable(),
-                TextColumn::make('description')->sortable()->searchable(),
+                TextColumn::make('description')->sortable()->searchable()->toggleable(isToggledHiddenByDefault: true),
                 ImageColumn::make('image')
-                    ->Disk('public')
-                    ->circular(),
+                    ->label('Image')
+                    ->sortable()
+                    ->searchable()
+                    ->disk('public')
+                    ->circular()
+                    ->toggleable(isToggledHiddenByDefault: true),
+
+
+
+
                 BooleanColumn::make('is_active')->sortable(),
+                TextColumn::make('created_at')
+                    ->label('Created At')
+                    ->sortable()
+                    ->dateTime('d-M-Y')
+                    ->toggleable(isToggledHiddenByDefault: true),
             ])
             ->filters([
                 //

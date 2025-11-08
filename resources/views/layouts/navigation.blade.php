@@ -1,4 +1,4 @@
-<nav x-data="{ open: false }" class="bg-white border-b border-gray-100 shadow-sm">
+<nav x-data="{ open: false }" class="bg-white border-b border-gray-100 shadow-sm sticky top-0 z-50 ">
     <!-- Primary Navigation Menu -->
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex justify-between h-16">
@@ -28,16 +28,37 @@
                     <x-nav-link :href="route('contact')" :active="request()->routeIs('contact')">
                         {{ __('nav.Contact') }}
                     </x-nav-link>
-                </div>
-            </div>
+                    <div x-data="{ open: false }" class="relative">
+                        <button @click="open = !open"
+                            class="inline-flex items-center gap-1 px-3 py-2 text-sm font-semibold text-gray-600 hover:text-blue-400 transition">
+                            <span>{{ __('nav.Categories') }}</span>
+                            <svg class="w-4 h-4 mt-[1px]" fill="none" stroke="currentColor" stroke-width="2"
+                                viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                            </svg>
+                        </button>
 
-            <!-- Language Switcher -->
-                <div class="flex items-center gap-3  px-3 py-2 rounded-full shadow-sm">
+                        <div x-show="open" @click.away="open = false" x-transition
+                            class="absolute left-0 mt-2 w-48 bg-white rounded-lg shadow-lg border border-gray-700 z-50">
+                            <x-nav-link :href="route('categories.index')" :active="request()->routeIs('categories.index')"
+                                class="block w-full text-left px-4 py-2 text-sm text-gray-300 hover:bg-gray-300 hover:text-white transition">
+                                {{ __('nav.Categories') }}
+                            </x-nav-link>
+                            <x-nav-link :href="route('courses.index')" :active="request()->routeIs('courses.index')"
+                                class="block w-full text-left px-4 py-2 text-sm text-gray-300 hover:bg-gray-300 hover:text-white transition">
+                                {{ __('nav.Courses') }}
+                            </x-nav-link>
+                        </div>
+                    </div>
+
+                </div>
+                <!-- Language Switcher -->
+                <div class="flex items-center gap-3  px-3 py-2   ">
                     <a href="{{ route('lang.switch', 'en') }}"
                         class="px-3 py-1.5 rounded-full text-sm font-medium text-gray-700
                 {{ app()->getLocale() == 'en'
                     ? 'bg-blue-600 text-white shadow-md'
-                    : 'text-gray-700 hover:bg-gray-200 dark:text-gray-700 dark:hover:bg-gray-700' }}">
+                    : 'text-gray-400 hover:bg-gray-200 dark:text-gray-700 dark:hover:bg-gray-400' }}">
                         English
                     </a>
 
@@ -45,76 +66,77 @@
                         class="px-3 py-1.5 rounded-full text-sm font-medium transition
                 {{ app()->getLocale() == 'ar'
                     ? 'bg-blue-600 text-white shadow-md'
-                    : 'text-gray-700 hover:bg-gray-200 dark:text-gray-700 dark:hover:bg-gray-700' }}">
+                    : 'text-gray-700 hover:bg-gray-200 dark:text-gray-700 dark:hover:bg-gray-400' }}">
                         العربية
                     </a>
                 </div>
                 <!-- Language Switcher -->
+            </div>
 
 
-                    <!-- Right side: User Menu -->
-                    <div class="hidden sm:flex sm:items-center sm:ms-6">
 
-                        @auth
-                            @if (Auth::user()->image)
-                                <img src="{{ asset('storage/' . Auth::user()->image) }}" alt="Profile Image"
-                                    class="w-8 h-8 rounded-full object-cover border border-gray-300">
-                            @else
-                                <img src="{{ asset('images/default-avatar.png') }}" alt="Default Image"
-                                    class="w-8 h-8 rounded-full object-cover border border-gray-300">
-                            @endif
 
-                            <x-dropdown align="right" width="48">
-                                <x-slot name="trigger">
-                                    <button
-                                        class="inline-flex items-center px-3 py-2 text-sm font-medium text-gray-500 bg-white rounded-md hover:text-gray-700 transition">
-                                        <div>{{ Auth::user()->name }}</div>
-                                        <svg class="ms-2 h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none"
-                                            viewBox="0 0 24 24" stroke="currentColor">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                                d="M19 9l-7 7-7-7" />
-                                        </svg>
-                                    </button>
-                                </x-slot>
+            <!-- Right side: User Menu -->
+            <div class="hidden sm:flex sm:items-center sm:ms-6">
 
-                                <x-slot name="content">
-                                    <x-dropdown-link :href="route('profile.edit')">
-                                        {{ __('nav.Profile') }}
-                                    </x-dropdown-link>
+                @auth
+                    @if (Auth::user()->image)
+                        <img src="{{ asset('storage/' . Auth::user()->image) }}" alt="Profile Image"
+                            class="w-8 h-8 rounded-full object-cover border border-gray-300">
+                    @else
+                        <img src="{{ asset('images/default-avatar.png') }}" alt="Default Image"
+                            class="w-8 h-8 rounded-full object-cover border border-gray-300">
+                    @endif
 
-                                    <form method="POST" action="{{ route('logout') }}">
-                                        @csrf
-                                        <x-dropdown-link :href="route('logout')"
-                                            onclick="event.preventDefault(); this.closest('form').submit();">
-                                            {{ __('nav.Logout') }}
-                                        </x-dropdown-link>
-                                    </form>
-                                </x-slot>
-                            </x-dropdown>
-                        @else
-                            <div class="flex space-x-4">
-                                <a href="{{ route('login') }}"
-                                    class="text-gray-600 hover:text-blue-600 font-medium">Login</a>
-                                <a href="{{ route('register') }}"
-                                    class="text-gray-600 hover:text-blue-600 font-medium">Register</a>
-                            </div>
-                        @endauth
+                    <x-dropdown align="right" width="48">
+                        <x-slot name="trigger">
+                            <button
+                                class="inline-flex items-center px-3 py-2 text-sm font-medium text-gray-500 bg-white rounded-md hover:text-gray-700 transition">
+                                <div>{{ Auth::user()->name }}</div>
+                                <svg class="ms-2 h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none"
+                                    viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M19 9l-7 7-7-7" />
+                                </svg>
+                            </button>
+                        </x-slot>
+
+                        <x-slot name="content">
+                            <x-dropdown-link :href="route('profile.edit')">
+                                {{ __('nav.Profile') }}
+                            </x-dropdown-link>
+
+                            <form method="POST" action="{{ route('logout') }}">
+                                @csrf
+                                <x-dropdown-link :href="route('logout')"
+                                    onclick="event.preventDefault(); this.closest('form').submit();">
+                                    {{ __('nav.Logout') }}
+                                </x-dropdown-link>
+                            </form>
+                        </x-slot>
+                    </x-dropdown>
+                @else
+                    <div class="flex space-x-4">
+                        <a href="{{ route('login') }}" class="text-gray-600 hover:text-blue-600 font-medium">Login</a>
+                        <a href="{{ route('register') }}"
+                            class="text-gray-600 hover:text-blue-600 font-medium">Register</a>
                     </div>
+                @endauth
+            </div>
 
 
-                    <!-- Hamburger (Mobile) -->
-                    <div class="-me-2 flex items-center sm:hidden">
-                        <button @click="open = ! open" class="p-2 rounded-md text-gray-500 hover:bg-gray-100">
-                            <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path :class="{ 'hidden': open, 'inline-flex': !open }" class="inline-flex"
-                                    stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M4 6h16M4 12h16M4 18h16" />
-                                <path :class="{ 'hidden': !open, 'inline-flex': open }" class="hidden"
-                                    stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M6 18L18 6M6 6l12 12" />
-                            </svg>
-                        </button>
-                    </div>
+            <!-- Hamburger (Mobile) -->
+            <div class="-me-2 flex items-center sm:hidden">
+                <button @click="open = ! open" class="p-2 rounded-md text-gray-500 hover:bg-gray-100">
+                    <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path :class="{ 'hidden': open, 'inline-flex': !open }" class="inline-flex"
+                            stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M4 6h16M4 12h16M4 18h16" />
+                        <path :class="{ 'hidden': !open, 'inline-flex': open }" class="hidden" stroke-linecap="round"
+                            stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
         </div>
     </div>
 
@@ -134,6 +156,30 @@
             <x-responsive-nav-link :href="route('contact')" :active="request()->routeIs('contact')">
                 {{ __('Contact') }}
             </x-responsive-nav-link>
+            <div x-data="{ open: false }" class="relative">
+                <button @click="open = !open"
+                    class="inline-flex items-center gap-1 px-3 py-2 text-sm font-semibold text-gray-600 hover:text-blue-400 transition">
+                    <span>{{ __('nav.Categories') }}</span>
+                    <svg class="w-4 h-4 mt-[1px]" fill="none" stroke="currentColor" stroke-width="2"
+                        viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                    </svg>
+                </button>
+
+                <!-- القائمة المنسدلة -->
+                <div x-show="open" @click.away="open = false" x-transition
+                    class="absolute left-0 mt-2 w-48 bg-white rounded-lg shadow-lg border border-gray-700 z-50">
+                    <x-nav-link :href="route('categories.index')" :active="request()->routeIs('categories.index')"
+                        class="block w-full text-left px-4 py-2 text-sm text-gray-300 hover:bg-gray-300 hover:text-white transition">
+                        {{ __('nav.Categories') }}
+                    </x-nav-link>
+                    <x-nav-link :href="route('courses.index')" :active="request()->routeIs('courses.index')"
+                        class="block w-full text-left px-4 py-2 text-sm text-gray-300 hover:bg-gray-300 hover:text-white transition">
+                        {{ __('nav.Courses') }}
+                    </x-nav-link>
+                </div>
+            </div>
+
         </div>
 
         <!-- User Info -->

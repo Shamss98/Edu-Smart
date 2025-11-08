@@ -18,7 +18,7 @@ class CategoryForm
                 Translate::make()
                     ->locales(['ar', 'en'])
                     ->columnSpanFull()
-                    ->schema([  
+                    ->schema([
 
                         TextInput::make('name')
                             ->label('Name')
@@ -35,11 +35,16 @@ class CategoryForm
                     ->label('Slug')
                     ->required(),
 
-                // الحقول العادية (مش قابلة للترجمة) برة الـ Translate
+
                 FileUpload::make('image')
                     ->label('Image')
                     ->disk('public')
+                    ->directory('categories')
+                    ->image()
+                    ->visibility('public')
+                    ->previewable(false)
                     ->required(),
+
 
                 Toggle::make('is_active')
                     ->label('Status')

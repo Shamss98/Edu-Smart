@@ -16,7 +16,7 @@ return new class extends Migration
             $table->json('name'); // JSON علشان Spatie Translatable
             $table->string('slug')->unique();
             $table->string('image')->nullable();
-            $table->json('description')->nullable(); // JSON برضو
+            $table->json('description')->nullable();
             $table->boolean('is_active')->default(true);
             $table->timestamps();
         });

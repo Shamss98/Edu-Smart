@@ -13,6 +13,14 @@ return new class extends Migration
     {
         Schema::create('courses', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('category_id')->constrained()->onDelete('cascade');
+            $table->json('title');
+            $table->json('description')->nullable();
+            $table->enum('level', ['beginner', 'intermediate', 'advanced'])->default('beginner');
+            $table->string('image')->nullable();
+            $table->time('duration');
+            $table->boolean('is_published')->default(true);
+            $table->string('slug')->unique();
             $table->timestamps();
         });
     }
